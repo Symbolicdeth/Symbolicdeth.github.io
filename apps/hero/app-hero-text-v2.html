@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero Block Generator</title>
+  <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    .hero { @apply flex items-center px-6 py-16 sm:px-10 md:px-16; }
+    .hero-content { @apply w-full max-w-5xl; }
+    .hero-light { @apply bg-slate-50; background-color: #f8fafc; }
+    .hero-dark { @apply bg-slate-900; background-color: #0f172a; }
+    .hero-centre { @apply text-center; text-align: center; }
+    .hero-centre .hero-content { @apply mx-auto; margin-left: auto; margin-right: auto; }
+    .hero-min-height { @apply min-h-[480px] md:min-h-[85vh]; min-height: 480px; }
+    .hero h1 { @apply max-w-4xl font-sans text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl md:text-6xl; max-width: 56rem; font-family: ui-sans-serif, system-ui, sans-serif; font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 700; line-height: 1.1; color: #0f172a; }
+    .hero h2 { @apply mt-6 max-w-3xl font-sans text-lg leading-relaxed text-slate-700 sm:text-xl md:text-2xl; max-width: 48rem; margin-top: 1.5rem; font-family: ui-sans-serif, system-ui, sans-serif; font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.625; color: #334155; }
+    .hero-dark h1 { @apply text-slate-50; color: #f8fafc; }
+    .hero-dark h2 { @apply text-slate-300; color: #cbd5e1; }
+    .hero-h1-serif h1 { @apply font-serif; font-family: ui-serif, Georgia, serif; }
+    .hero-h2-serif h2 { @apply font-serif; font-family: ui-serif, Georgia, serif; }
+    .hero h1, .hero h2 { overflow-wrap: anywhere; }
+    .hero h2[hidden] { display: none; }
+  </style>
+  <style id="letter-spacing-styles">
+    .hero h1 { letter-spacing: -0.05em; }
+    .hero h2 { letter-spacing: -0.025em; }
+  </style>
+  <style type="text/tailwindcss">
+    .app-shell { @apply min-h-screen bg-white px-4 py-6 pb-28 text-slate-800 sm:px-6; }
+    .app-container { @apply mx-auto max-w-6xl; }
+    .app-title { @apply mb-4 text-2xl font-bold tracking-tight text-slate-900; }
+    .control-panel { @apply mb-5 flex flex-wrap items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm; }
+    .effect-group { @apply flex min-w-60 flex-1 flex-col gap-3 rounded-lg bg-slate-50 p-3; }
+    .effect-title { @apply text-sm font-semibold text-slate-800; }
+    .control-label { @apply inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-700; }
+    .control-checkbox { @apply size-4 accent-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600; }
+    .range-control { @apply grid grid-cols-[auto_1fr_auto] items-center gap-3 text-sm text-slate-700; }
+    .letter-slider { @apply w-full accent-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600; }
+    .range-value { @apply min-w-16 text-right font-mono text-xs text-slate-600; }
+    .instruction { @apply mb-3 text-sm text-slate-600; }
+    .copy-button { @apply fixed bottom-5 right-5 rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700; }
+    .copy-fallback { @apply mt-5 w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-xs leading-relaxed text-slate-800; }
+    .status-message { @apply mt-3 text-sm text-slate-700; }
+    .editable-heading:focus { outline: 3px solid #6366f1; outline-offset: 5px; border-radius: 2px; }
+    fieldset:disabled { opacity: 0.5; }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <div class="app-container">
+      <h1 class="app-title">Hero Block Generator</h1>
+      <section class="control-panel" aria-label="Hero text effects">
+        <fieldset class="effect-group">
+          <legend class="effect-title">H1 text effects</legend>
+          <label class="control-label" for="h1-serif"><input class="control-checkbox" id="h1-serif" type="checkbox">Serif font</label>
+          <label class="range-control" for="h1-spacing"><span>Letter spacing</span><input class="letter-slider" id="h1-spacing" type="range" min="-0.05" max="0.10" step="0.005" value="-0.05"><output class="range-value" id="h1-spacing-value" for="h1-spacing">-0.05em</output></label>
+        </fieldset>
+        <fieldset class="effect-group" id="h2-effect-controls">
+          <legend class="effect-title">H2 text effects</legend>
+          <label class="control-label" for="h2-serif"><input class="control-checkbox" id="h2-serif" type="checkbox">Serif font</label>
+          <label class="range-control" for="h2-spacing"><span>Letter spacing</span><input class="letter-slider" id="h2-spacing" type="range" min="-0.05" max="0.10" step="0.005" value="-0.025"><output class="range-value" id="h2-spacing-value" for="h2-spacing">-0.025em</output></label>
+        </fieldset>
+        <fieldset class="effect-group">
+          <legend class="effect-title">Hero settings</legend>
+          <label class="control-label" for="dark-appearance"><input class="control-checkbox" id="dark-appearance" type="checkbox">Dark appearance</label>
+          <label class="control-label" for="centre-text"><input class="control-checkbox" id="centre-text" type="checkbox">Centre text</label>
+          <label class="control-label" for="minimum-height"><input class="control-checkbox" id="minimum-height" type="checkbox" checked>Minimum height</label>
+          <label class="control-label" for="show-subheading"><input class="control-checkbox" id="show-subheading" type="checkbox" checked>Show subheading</label>
+        </fieldset>
+      </section>
+      <p class="instruction">Click a heading to edit the text.</p>
+      <header id="hero-preview" class="hero hero-light hero-min-height">
+        <div class="hero-content">
+          <h1 id="hero-heading" class="editable-heading" contenteditable="plaintext-only" role="textbox" aria-label="Hero main heading" aria-multiline="false" spellcheck="false">Lorem ipsum dolor sit amet</h1>
+          <h2 id="hero-subheading" class="editable-heading" contenteditable="plaintext-only" role="textbox" aria-label="Hero subheading" aria-multiline="true" spellcheck="false">Consectetur adipiscing elit. Integer vitae libero ac risus egestas placerat.</h2>
+        </div>
+      </header>
+      <label id="fallback-label" for="generated-html" class="instruction" hidden>Copy this generated HTML manually:</label>
+      <textarea id="generated-html" class="copy-fallback" rows="16" readonly hidden aria-labelledby="fallback-label"></textarea>
+      <p id="copy-status" class="status-message" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+  <button id="copy-button" class="copy-button" type="button">Copy HTML</button>
+  <script>
+    const heroPreview = document.querySelector('#hero-preview');
+    const heroHeading = document.querySelector('#hero-heading');
+    const heroSubheading = document.querySelector('#hero-subheading');
+    const h2EffectControls = document.querySelector('#h2-effect-controls');
+    const letterSpacingStyles = document.querySelector('#letter-spacing-styles');
+    const h1SpacingValue = document.querySelector('#h1-spacing-value');
+    const h2SpacingValue = document.querySelector('#h2-spacing-value');
+    const copyStatus = document.querySelector('#copy-status');
+    const generatedHtml = document.querySelector('#generated-html');
+    const fallbackLabel = document.querySelector('#fallback-label');
+
+    const settings = {
+      darkAppearance: document.querySelector('#dark-appearance'),
+      centreText: document.querySelector('#centre-text'),
+      minimumHeight: document.querySelector('#minimum-height'),
+      showSubheading: document.querySelector('#show-subheading'),
+      h1Serif: document.querySelector('#h1-serif'),
+      h2Serif: document.querySelector('#h2-serif'),
+      h1LetterSpacing: -0.05,
+      h2LetterSpacing: -0.025
+    };
+
+    function formatLetterSpacing(value) {
+      return `${Number(value).toFixed(3).replace(/0+$/, '').replace(/\.$/, '')}em`;
+    }
+
+    function getHeroClasses() {
+      return [
+        'hero',
+        settings.darkAppearance.checked ? 'hero-dark' : 'hero-light',
+        settings.centreText.checked ? 'hero-centre' : '',
+        settings.minimumHeight.checked ? 'hero-min-height' : '',
+        settings.h1Serif.checked ? 'hero-h1-serif' : '',
+        settings.h2Serif.checked ? 'hero-h2-serif' : ''
+      ].filter(Boolean).join(' ');
+    }
+
+    function getLetterSpacingCss() {
+      return `.hero h1 { letter-spacing: ${formatLetterSpacing(settings.h1LetterSpacing)}; }\n` +
+        `.hero h2 { letter-spacing: ${formatLetterSpacing(settings.h2LetterSpacing)}; }`;
+    }
+
+    function updateGeneratedHtml() {
+      generatedHtml.value = buildExportedHtml();
+    }
+
+    function updatePreview() {
+      // Keep the same heading nodes so edits and the caret are preserved.
+      heroPreview.className = getHeroClasses();
+      heroSubheading.hidden = !settings.showSubheading.checked;
+      h2EffectControls.disabled = !settings.showSubheading.checked;
+      letterSpacingStyles.textContent = getLetterSpacingCss();
+      h1SpacingValue.value = formatLetterSpacing(settings.h1LetterSpacing);
+      h1SpacingValue.textContent = formatLetterSpacing(settings.h1LetterSpacing);
+      h2SpacingValue.value = formatLetterSpacing(settings.h2LetterSpacing);
+      h2SpacingValue.textContent = formatLetterSpacing(settings.h2LetterSpacing);
+      updateGeneratedHtml();
+    }
+
+    function escapeHtmlText(text) {
+      return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    }
+
+    function buildExportedHtml() {
+      const headingText = escapeHtmlText(heroHeading.innerText.replace(/\r\n?/g, '\n'));
+      const subheadingText = escapeHtmlText(heroSubheading.innerText.replace(/\r\n?/g, '\n'));
+      const subheadingMarkup = settings.showSubheading.checked ? `\n      <h2>${subheadingText}</h2>` : '';
+      const exportedStyles = `  <style type="text/tailwindcss">\n    .hero { @apply flex items-center px-6 py-16 sm:px-10 md:px-16; }\n    .hero-content { @apply w-full max-w-5xl; }\n    .hero-light { @apply bg-slate-50; background-color: #f8fafc; }\n    .hero-dark { @apply bg-slate-900; background-color: #0f172a; }\n    .hero-centre { @apply text-center; text-align: center; }\n    .hero-centre .hero-content { @apply mx-auto; margin-left: auto; margin-right: auto; }\n    .hero-min-height { @apply min-h-[480px] md:min-h-[85vh]; min-height: 480px; }\n    .hero h1 { @apply max-w-4xl font-sans text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl md:text-6xl; max-width: 56rem; font-family: ui-sans-serif, system-ui, sans-serif; font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 700; line-height: 1.1; color: #0f172a; }\n    .hero h2 { @apply mt-6 max-w-3xl font-sans text-lg leading-relaxed text-slate-700 sm:text-xl md:text-2xl; max-width: 48rem; margin-top: 1.5rem; font-family: ui-sans-serif, system-ui, sans-serif; font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.625; color: #334155; }\n    .hero-dark h1 { @apply text-slate-50; color: #f8fafc; }\n    .hero-dark h2 { @apply text-slate-300; color: #cbd5e1; }\n    .hero-h1-serif h1 { @apply font-serif; font-family: ui-serif, Georgia, serif; }\n    .hero-h2-serif h2 { @apply font-serif; font-family: ui-serif, Georgia, serif; }\n    .hero h1, .hero h2 { overflow-wrap: anywhere; }\n    .hero h2[hidden] { display: none; }\n  </style>\n  <style>\n${getLetterSpacingCss()}\n  </style>`;
+      return `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Hero</title>\n  <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">\n  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"><${"/"}script>\n${exportedStyles}\n</head>\n<body>\n  <header class="${getHeroClasses()}">\n    <div class="hero-content">\n      <h1>${headingText}</h1>${subheadingMarkup}\n    </div>\n  </header>\n</body>\n</html>`;
+    }
+
+    function showManualCopyFallback() {
+      fallbackLabel.hidden = false;
+      generatedHtml.hidden = false;
+      generatedHtml.focus();
+      copyStatus.textContent = 'Copying is unavailable here. Select and copy the HTML below.';
+    }
+
+    async function copyHtml() {
+      updateGeneratedHtml();
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(generatedHtml.value);
+        copyStatus.textContent = 'HTML copied—paste it into VS Code.';
+      } catch (error) {
+        showManualCopyFallback();
+      }
+    }
+
+    function insertPlainText(event) {
+      event.preventDefault();
+      document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
+    }
+
+    Object.entries(settings).forEach(([name, setting]) => {
+      if (setting instanceof HTMLInputElement && setting.type === 'checkbox') {
+        setting.addEventListener('change', updatePreview);
+      }
+    });
+    document.querySelector('#h1-spacing').addEventListener('input', (event) => {
+      settings.h1LetterSpacing = Number(event.currentTarget.value);
+      updatePreview();
+    });
+    document.querySelector('#h2-spacing').addEventListener('input', (event) => {
+      settings.h2LetterSpacing = Number(event.currentTarget.value);
+      updatePreview();
+    });
+    [heroHeading, heroSubheading].forEach((heading) => {
+      heading.addEventListener('input', updateGeneratedHtml);
+      heading.addEventListener('paste', insertPlainText);
+    });
+    document.querySelector('#copy-button').addEventListener('click', copyHtml);
+    updatePreview();
+  </script>
+</body>
+</html>
+

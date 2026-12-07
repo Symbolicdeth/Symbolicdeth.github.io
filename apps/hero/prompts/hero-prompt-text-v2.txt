@@ -1,0 +1,69 @@
+INSTRUCTIONS:
+
+Let's extend our existing Hero Block Generator.
+
+The current working app file is [app-hero-text-v1.html]. Create the next version of the app, named [app-hero-text-v2.html].
+
+Use the current code supplied below as your starting point.
+
+Preserve all existing working features. Extend the existing settings object and named functions where appropriate.
+
+Include any new hero styling in the shared hero stylesheet so it is also included in the exported page.
+
+Add only the requested feature. Avoid unrelated redesigns or refactoring.
+
+
+NEW FEATURE:
+
+Add a Tailwind CSS colour palette panel for choosing solid colours independently for:
+- Hero background.
+- H1 text.
+- H2 text.
+
+Provide three clearly labelled target buttons: “Background”, “H1” and “H2”. Select Background initially and clearly indicate the active target.
+
+Below the target buttons, display a shared grid of Tailwind colour swatches:
+- Organise colour families in rows and shades from 50 to 950 in columns.
+- Include black and white separately.
+- Label each colour family and shade column.
+- Give each swatch an accessible name, such as “Blue 700”.
+- Support keyboard operation and visible focus.
+- Clearly mark the selected colour for the active target.
+- Display its name, such as “blue-700”.
+- On small screens, allow the palette itself to scroll horizontally without making the whole page overflow.
+
+Selecting a swatch updates the active target immediately without changing the other two colours.
+
+Preserve the “Dark appearance” checkbox as a preset:
+- Unchecked applies background slate-50, H1 slate-900 and H2 slate-700.
+- Checked applies background slate-900, H1 slate-50 and H2 slate-300.
+- Changing this checkbox resets all three colours to that preset.
+- Subsequent palette selections override individual colours.
+- Clearly label the checkbox “Dark appearance preset”.
+
+Disable the H2 target while “Show subheading” is unchecked. If H2 was the active target, select Background instead. Preserve the H2 colour while it is hidden.
+
+Keep the selected colour names in the settings object. Apply colours through CSS rules in a shared style element in the head, using Tailwind palette variables. Do not use inline style attributes.
+
+Ensure custom colour rules override the appearance preset rules, and include all required colour styling in the copied HTML.
+
+Use solid colours only. Do not add gradients, custom colour inputs or colour controls for the editor interface.
+
+Return the complete updated HTML in one code block.
+
+
+CURRENT CODE:
+
+
+
+Add separate H1 and H2 text-effect groups.
+
+For each heading, add a “Serif font” checkbox. Unchecked uses Tailwind font-sans; checked uses font-serif. Both are unchecked by default. Apply these through named classes with @apply in the shared hero stylesheet.
+
+For each heading, add a native range slider labelled “Letter spacing”. Use a minimum of -0.05em, a maximum of 0.10em and a step of 0.005em. Default H1 to -0.05em and H2 to -0.025em.
+
+Display the current value with its em unit beside each slider. Update the preview immediately while dragging. Store numeric slider values in the settings object.
+
+Apply letter spacing through heading-specific CSS rules in a dedicated style element in the head. Include those rules in exported HTML; do not use inline styles.
+
+Disable H2 effect controls when the subheading is hidden. Preserve their settings and the edited heading text when it is restored.

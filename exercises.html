@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alvarez Salomon 81343 | Creative Digital Designer</title>
+    <meta name="description" content="A portfolio of web design and front-end development exercises by Alvarez Salomon.">
+    <!-- Salomon Alvarez 81343 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body { @apply bg-slate-100 text-slate-800 font-serif p-6 md:p-10; }
+            header, main { @apply mx-auto max-w-5xl; }
+            header { @apply rounded-2xl bg-linear-to-br from-indigo-950 via-indigo-900 to-sky-800 px-8 py-14 text-white; }
+            header h1 { @apply text-white; }
+            h2 { @apply my-6 border-l-4 border-sky-600 pl-3 text-xl font-bold uppercase tracking-wide text-indigo-950; }
+            a { @apply text-indigo-800 underline decoration-2 underline-offset-4 hover:text-sky-700 focus:outline-2 focus:outline-offset-2; }
+        }
+    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
+    <link rel="manifest" href="assets/img/favicons/site.webmanifest">
+</head>
+<body>
+    <header>
+        <h1>Hi, I'm Alvarez Salomon 81343.</h1>
+        <p class="text-2xl font-semibold text-sky-200">Web / UI Designer</p>
+    </header>
+    <main>
+        <section aria-labelledby="intro-title">
+            <h2 id="intro-title">Creative digital work</h2>
+            <p>I'm a Computing student at Dorset College Dublin. I design and build responsive web pages with HTML and Tailwind CSS, and this site showcases some of my recent work.</p>
+            <img class="my-6 h-auto max-w-full rounded-lg" src="exercises/assets/img/front-end.png" alt="Illustration representing front-end development">
+        </section>
+
+        <section aria-labelledby="projects-title">
+            <h2 id="projects-title">Portfolio projects</h2>
+            <div class="grid gap-6 md:grid-cols-2">
+                <article class="rounded-lg border-t-4 border-emerald-600 bg-white p-6 shadow-sm">
+                    <h3><a href="portfolio/fashion/index.html">Snazzy Fashion</a></h3>
+                    <p>A responsive single-page website for an online fashion retailer, with a video hero, product sections and a four-column customer block.</p>
+                </article>
+                <article class="rounded-lg border-t-4 border-sky-600 bg-white p-6 shadow-sm">
+                    <h3><a href="portfolio/crypto-wallet/index.html">Snazzy Crypto Wallet</a></h3>
+                    <p>A responsive landing page for a crypto wallet, with an image hero, split text and image sections, an embedded video and a three-column feature block.</p>
+                </article>
+            </div>
+        </section>
+
+        <section aria-labelledby="exercises-title">
+            <h2 id="exercises-title">Sample web pages</h2>
+            <ul class="list-inside list-disc space-y-2 rounded-lg bg-white p-6 shadow-sm marker:text-sky-600">
+                <li><a href="exercises/page-1.html">A Tale of Two Cities</a></li>
+                <li><a href="exercises/page-2.html">Purple Rain</a></li>
+                <li><a href="exercises/page-3.html">Web Page with Sections</a></li>
+                <li><a href="exercises/page-4.html">Vincent van Gogh</a></li>
+                <li><a href="exercises/page-5.html">Ireland's Top Five Visitor Attractions</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="mx-auto mt-16 max-w-5xl border-t border-slate-200 py-8">
+        <p>Find my code on <a href="https://github.com/symbolicdeth">GitHub</a>.</p>
+    </footer>
+</body>
+</html>
